@@ -1,0 +1,7 @@
+# Local design drafts (kept for comparison, not deployed)
+drafts/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+node_modules/

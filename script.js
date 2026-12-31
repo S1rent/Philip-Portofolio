@@ -219,4 +219,30 @@ document.addEventListener("click", (e) => {
 const nav = new Map($$(".bar-nav a").map((a) => [a.getAttribute("href").slice(1), a]));
 const spy = new IntersectionObserver((en) => en.forEach((x) => { if (x.isIntersecting) nav.forEach((a, id) => a.classList.toggle("on", id === x.target.id)); }), { rootMargin: "-40% 0px -55% 0px" });
 nav.forEach((_, id) => { const s = document.getElementById(id); if (s) spy.observe(s); });
+
+/* ── scroll: page rises over the hero, top bar hides/returns, back-to-top button ── */
+const bar = $(".bar"), stage = $("#stage"), page = $("#page"), totop = $("#totop");
+let lastY = scrollY, ticking = false;
+// A hero taller than the screen (phones) scrolls fully into view before it sticks.
+const sizeStage = () => stage.style.setProperty("--stick", `${Math.min(0, innerHeight - stage.offsetHeight)}px`);
+const frame = () => {
+  ticking = false;
+  const y = scrollY, vh = innerHeight, top = page.getBoundingClientRect().top;
+  const p = Math.min(1, Math.max(0, 1 - top / vh));
+  if (!reduced) {
+    stage.style.setProperty("--p", p.toFixed(3));
+    page.style.setProperty("--r", `${(28 * (1 - p)).toFixed(1)}px`);
+  }
+  const barH = bar.offsetHeight;
+  bar.classList.toggle("dark", top > barH / 2);
+  bar.classList.toggle("solid", y > 8);
+  if (Math.abs(y - lastY) > 6) { bar.classList.toggle("hide", y > lastY && y > barH * 2); lastY = y; }
+  totop.classList.toggle("show", y > vh * 1.2);
+};
+const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
+addEventListener("scroll", onScroll, { passive: true });
+addEventListener("resize", () => { sizeStage(); onScroll(); });
+new ResizeObserver(() => { sizeStage(); onScroll(); }).observe(stage);
+sizeStage(); frame();
+totop.addEventListener("click", () => { scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" }); bar.classList.remove("hide"); });
 })();

@@ -26,8 +26,17 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .skip { position: absolute; left: -9999px; }
 .skip:focus { left: 16px; top: 12px; z-index: 50; padding: 8px 12px; background: var(--ink); color: #fff; }
 
-/* Top bar */
-.bar { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 28px; padding: 14px var(--pad); background: rgba(245, 246, 248, 0.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--rule); }
+/* Top bar: transparent over the hero, hides while scrolling down, comes back on scroll up */
+.bar { position: fixed; top: 0; left: 0; right: 0; z-index: 30; display: flex; align-items: center; gap: 28px; padding: 16px var(--pad); background: transparent; border-bottom: 1px solid transparent; transition: transform 0.4s cubic-bezier(.2,.7,.2,1), background-color 0.25s, border-color 0.25s, color 0.25s; }
+.bar.hide { transform: translateY(-100%); }
+.bar:focus-within { transform: none; }
+.bar.solid { background: rgba(245, 246, 248, 0.72); -webkit-backdrop-filter: blur(14px) saturate(1.3); backdrop-filter: blur(14px) saturate(1.3); border-bottom-color: rgba(16, 22, 36, 0.08); }
+.bar.dark { color: #fff; }
+.bar.dark .bar-nav a { color: rgba(255, 255, 255, 0.68); }
+.bar.dark .bar-nav a:hover, .bar.dark .bar-nav a.on { color: #fff; }
+.bar.dark .bar-nav a.on { border-color: #93c5fd; }
+.bar.dark .bar-cv { color: #93c5fd; }
+.bar.dark.solid { background: rgba(12, 4, 20, 0.5); border-bottom-color: rgba(255, 255, 255, 0.07); }
 .me { font-weight: 700; font-stretch: 112%; text-decoration: none; letter-spacing: -0.01em; }
 .bar-nav { display: flex; gap: 22px; margin-left: auto; font-size: 15px; }
 .bar-nav a { text-decoration: none; color: var(--graphite); padding: 4px 0; border-bottom: 2px solid transparent; }
@@ -42,8 +51,41 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .btn-ink { background: var(--ink); color: #fff; }
 .btn-ink:hover { background: var(--blue); border-color: var(--blue); }
 
+/* Stage: the hero sits on a dark field with soft light beams (after "Hero 1" by @preetsuthar17).
+   It sticks while the page slides up over it; --p (0 to 1) is set by script.js as that happens. */
+.stage { --p: 0; position: sticky; top: var(--stick, 0px); z-index: 0; display: flex; align-items: center; min-height: 100vh; min-height: 100svh; overflow: hidden; background: #0c0414; color: #fff; }
+.beams { position: absolute; inset: 0; pointer-events: none; transform: translate3d(calc(var(--p) * -6vw), calc(var(--p) * 10vh), 0); opacity: calc(1 - var(--p) * 0.55); will-change: transform; }
+.beam-set { position: absolute; display: flex; gap: 10rem; transform: rotate(-20deg) skewX(-40deg) skewY(-40deg); filter: blur(4rem); opacity: 0.5; }
+.beam-set i { flex: none; width: 10rem; height: 20rem; background: linear-gradient(90deg, #fff, #93c5fd); }
+.b1 { top: -40rem; right: -30rem; }
+.b2 { top: -50rem; right: -50rem; }
+.b3 { top: -60rem; right: -60rem; }
+.b3 i { height: 30rem; }
+.stage .hero { position: relative; z-index: 1; width: 100%; transform-origin: 50% 35%; transform: translate3d(0, calc(var(--p) * -56px), 0) scale(calc(1 - var(--p) * 0.05)); opacity: calc(1 - var(--p) * 0.85); will-change: transform, opacity; }
+.stage .hero-meta { color: rgba(255, 255, 255, 0.7); }
+.stage .hero-lead { color: rgba(255, 255, 255, 0.68); }
+.stage .btn { border-color: rgba(255, 255, 255, 0.32); color: #fff; }
+.stage .btn:hover { background: #fff; border-color: #fff; color: var(--ink); }
+.stage .btn-ink { background: #fff; border-color: #fff; color: var(--ink); }
+.stage .btn-ink:hover { background: var(--blue); border-color: var(--blue); color: #fff; }
+.stage .agent { background: rgba(24, 16, 38, 0.6); border: 1px solid rgba(255, 255, 255, 0.09); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); box-shadow: 0 40px 80px -40px rgba(0, 0, 0, 0.85); }
+.stage .agent-head, .stage .agent-ask { border-color: rgba(255, 255, 255, 0.08); }
+.stage .agent-head span { color: rgba(255, 255, 255, 0.55); }
+.stage .msg.a { background: rgba(255, 255, 255, 0.06); }
+.stage .agent-ask button, .stage .agent-ask button[disabled] { border-color: rgba(255, 255, 255, 0.14); }
+
+/* The page: everything after the hero, rising over the stage */
+.page { --r: 28px; position: relative; z-index: 1; background: var(--paper); border-radius: var(--r) var(--r) 0 0; box-shadow: 0 -30px 60px -24px rgba(12, 4, 20, 0.6); }
+.page > .sec:first-child { border-top: 0; }
+
+/* Back to top */
+.totop { position: fixed; right: clamp(16px, 3vw, 32px); bottom: clamp(16px, 3vw, 32px); z-index: 40; width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: var(--ink); color: #fff; box-shadow: 0 14px 30px -12px rgba(16, 22, 36, 0.6); opacity: 0; visibility: hidden; transform: translateY(14px) scale(0.92); transition: opacity 0.25s, transform 0.3s cubic-bezier(.2,.7,.2,1), visibility 0s linear 0.3s, background-color 0.15s; }
+.totop.show { opacity: 1; visibility: visible; transform: none; transition: opacity 0.25s, transform 0.3s cubic-bezier(.2,.7,.2,1), visibility 0s, background-color 0.15s; }
+.totop:hover { background: var(--blue); }
+.totop svg { width: 20px; height: 20px; }
+
 /* Hero */
-.hero { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(32px, 5vw, 80px); align-items: center; padding: clamp(48px, 8vw, 112px) var(--pad) clamp(56px, 8vw, 104px); max-width: 1440px; margin: 0 auto; }
+.hero { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(32px, 5vw, 80px); align-items: center; padding: calc(clamp(48px, 8vw, 112px) + 56px) var(--pad) clamp(64px, 8vw, 112px); max-width: 1440px; margin: 0 auto; }
 .hero-meta { display: flex; align-items: center; gap: 10px; font-size: 15px; color: var(--graphite); }
 .dot { width: 8px; height: 8px; border-radius: 50%; background: #1f9d55; box-shadow: 0 0 0 4px rgba(31, 157, 85, 0.15); }
 .hero h1 { margin-top: 22px; font-size: clamp(44px, 6.6vw, 96px); line-height: 0.98; font-weight: 800; font-stretch: 125%; letter-spacing: -0.035em; max-width: 12ch; }
@@ -244,5 +286,7 @@ h3 { font-size: 17px; font-weight: 700; font-stretch: 112%; margin: 44px 0 14px;
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .beams, .stage .hero { transform: none !important; opacity: 1 !important; }
+  .bar, .totop { transition: none; }
   .wall-col, .caret { animation: none; }
 }

@@ -8,7 +8,7 @@
   <meta property="og:title" content="Philip Indra Prayitno, Fullstack & Generative AI Engineer" />
   <meta property="og:description" content="I build AI agents and the systems they run on." />
   <meta property="og:image" content="assets/avatar.webp" />
-  <meta name="theme-color" content="#F5F6F8" />
+  <meta name="theme-color" content="#0C0414" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='10' fill='%232836E8'/><text x='50%' y='58%' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-weight='900' font-size='38' fill='white'>P</text></svg>" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -34,7 +34,13 @@
   </header>
 
   <main id="top">
-    <!-- PROFILE -->
+    <!-- PROFILE: dark stage with light beams; the page slides up over it on scroll -->
+    <div class="stage" id="stage">
+      <div class="beams" aria-hidden="true">
+        <div class="beam-set b1"><i></i><i></i><i></i></div>
+        <div class="beam-set b2"><i></i><i></i><i></i></div>
+        <div class="beam-set b3"><i></i><i></i><i></i></div>
+      </div>
     <section class="hero" id="profile">
       <div class="hero-copy">
         <p class="hero-meta"><span class="dot" id="avail-dot" hidden></span><span id="hero-meta"></span></p>
@@ -55,7 +61,9 @@
         <div class="agent-ask" id="agent-ask"></div>
       </div>
     </section>
+    </div>
 
+    <div class="page" id="page">
     <!-- EXPERIENCE -->
     <section class="sec" id="experience">
       <h2>Experience</h2>
@@ -136,12 +144,17 @@
         </div>
       </div>
     </section>
+    </div>
   </main>
 
   <footer class="foot">
     <span>© <span id="year"></span> Philip Indra Prayitno, Jakarta</span>
     <a href="#top">Back to top</a>
   </footer>
+
+  <button class="totop" id="totop" type="button" aria-label="Back to top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  </button>
 
   <dialog class="sheet" id="project-sheet">
     <button class="sheet-x" data-close aria-label="Close">Close</button>

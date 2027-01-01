@@ -46,7 +46,7 @@ if (profile.cv) ["#bar-cv", "#hero-cv"].forEach((s) => { const a = $(s); a.href 
 const real = projects.filter((p) => !p.practice);
 const featured = projects.filter((p) => p.featured);
 const QA = [
-  { q: "What do you do?", a: "I'm a fullstack and generative AI engineer at eComindo in Jakarta and one of the key developers at Qlar.AI, where I build the Meta Agent, an assistant that builds and repairs other AI agents through chat. I also run my studio, Dziloconsult, and own a crypto community, Crypto Retail Indonesia.", go: [["Open Qlar AI", () => openProject("qlar")]] },
+  { q: "What do you do?", a: "I'm a full stack and product engineer at eComindo in Jakarta, working end to end from concept and UI to back end and testing, and one of the key developers at Qlar.AI, where I build the Meta Agent, an assistant that builds and repairs other AI agents through chat. I also run my studio, Dziloconsult, and own a crypto community, Crypto Retail Indonesia.", go: [["Open Qlar AI", () => openProject("qlar")]] },
   { q: "What are you proudest of?", a: "Cutting the Meta Agent's AI cost per conversation by about 90% while keeping its pass rate near 97% on a 105-case test suite. Before that, hardening Singapore's GRL@PA platform until it passed penetration testing.", go: [["Qlar AI", () => openProject("qlar")], ["GRL@PA", () => openProject("grlpa")]] },
   { q: "Where have you worked?", a: "eComindo (on Qlar.AI, Traktor Nusantara and IFG), Inphosoft on Singapore's People's Association platform, and BINUS IT Division, on the learning apps used across the university. I also run Dziloconsult, my freelance studio.", go: [["Read my experience", () => goTo("experience")]] },
   { q: "What do you build with?", a: "TypeScript, React and Next.js on the front end, C# and .NET 8 or NestJS on the back end, Azure, PostgreSQL and Cosmos DB underneath, and Azure OpenAI with MCP for the agent work.", go: [["See all skills", () => goTo("skills")]] },
@@ -96,7 +96,7 @@ $("#log").innerHTML = experience.flatMap((x) => x.roles.map((r, k) => ({ x, r, k
   const extra = r.points.length - 3;
   return `
   <li class="entry">
-    <div class="years">${esc(span)}</div>
+    <div class="years">${esc(span)}${(r.logo || x.logo) ? `<img class="co" src="${esc(r.logo || x.logo)}" alt="${esc(team || x.company)} logo" width="44" height="44" loading="lazy" />` : `<span class="co co-mono" aria-hidden="true">${esc(x.company.charAt(0))}</span>`}</div>
     <div>
       <h4>${esc(title)}</h4>
       <div class="at">${team ? `${esc(team)} at ` : ""}${esc(x.company)}, ${esc(where)}</div>
@@ -237,7 +237,7 @@ const frame = () => {
   bar.classList.toggle("dark", top > barH / 2);
   bar.classList.toggle("solid", y > 8);
   if (Math.abs(y - lastY) > 6) { bar.classList.toggle("hide", y > lastY && y > barH * 2); lastY = y; }
-  totop.classList.toggle("show", y > vh * 1.2);
+  totop.classList.toggle("show", y > 720);
 };
 const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
 addEventListener("scroll", onScroll, { passive: true });

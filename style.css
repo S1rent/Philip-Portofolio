@@ -125,6 +125,8 @@ h3 { font-size: 17px; font-weight: 700; font-stretch: 112%; margin: 44px 0 14px;
 .entry { display: grid; grid-template-columns: 116px minmax(0, 1fr); gap: 28px; padding: 28px 0; border-bottom: 1px solid var(--rule); }
 .entry:first-child { padding-top: 0; }
 .years { font-size: 15px; font-weight: 600; font-stretch: 112%; color: var(--blue); padding-top: 3px; font-variant-numeric: tabular-nums; }
+.years .co { display: block; width: 44px; height: 44px; margin-top: 12px; border-radius: 10px; object-fit: cover; background: #fff; box-shadow: 0 0 0 1px var(--rule), 0 6px 14px -8px rgba(16, 22, 36, 0.35); }
+.years .co-mono { display: grid; place-items: center; background: var(--ink); color: #fff; font-size: 20px; font-weight: 800; font-stretch: 125%; }
 .entry h4 { margin: 0; font-size: 21px; line-height: 1.25; font-weight: 700; font-stretch: 108%; letter-spacing: -0.01em; }
 .entry .at { margin-top: 2px; color: var(--graphite); font-size: 16px; }
 .entry ul { margin: 14px 0 0; padding-left: 20px; color: var(--ink); max-width: 66ch; }
@@ -267,6 +269,8 @@ h3 { font-size: 17px; font-weight: 700; font-stretch: 112%; margin: 44px 0 14px;
 @media (max-width: 680px) {
   body { font-size: 16px; }
   .entry { grid-template-columns: 1fr; gap: 6px; }
+  .years { display: flex; align-items: center; gap: 12px; }
+  .years .co { margin-top: 0; width: 36px; height: 36px; border-radius: 8px; }
   .featured, .wins, .two, .contact-row { grid-template-columns: 1fr; }
   .skills { grid-template-columns: 1fr; }
   .skills dt { padding-bottom: 4px; border-bottom: 0; }

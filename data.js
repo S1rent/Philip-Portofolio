@@ -7,7 +7,7 @@
 const profile = {
   name: "Philip Indra Prayitno",
   short: "Philip",
-  role: "Fullstack & Generative AI Engineer",
+  role: "Full Stack & Product Engineer",
   location: "Jakarta, Indonesia",
   email: "philip.prayitno@gmail.com",
   avatar: "assets/avatar.webp",
@@ -19,7 +19,7 @@ const profile = {
   intro:
     "Six years shipping web, mobile and AI products for enterprise and government clients in Indonesia and Singapore. Right now I'm one of the key developers at Qlar.AI. I also take on freelance builds through my studio, Dziloconsult, and I own a crypto community, Crypto Retail Indonesia.",
   summary:
-    "Fullstack & Generative AI Engineer with 6+ years delivering enterprise web, mobile and AI applications for Indonesian and Singaporean government and enterprise clients. One of the key developers at Qlar.AI, where I build the Meta Agent, an assistant that builds and repairs AI agents through chat.",
+    "Full Stack & Product Engineer with 6+ years delivering enterprise web, mobile and AI applications for Indonesian and Singaporean government and enterprise clients. One of the key developers at Qlar.AI, where I build the Meta Agent, an assistant that builds and repairs AI agents through chat.",
   socials: [
     { label: "GitHub", url: "https://github.com/S1rent", icon: "github" },
     { label: "LinkedIn", url: "https://www.linkedin.com/in/philip-indra-prayitno-bb7646202", icon: "linkedin" },
@@ -54,6 +54,7 @@ const experience = [
     roles: [
       {
         title: "Full Stack & Product Engineer — Qlar.AI",
+        logo: "assets/logos/qlar.webp",
         period: "Sep 2025 – Present · Remote",
         points: [
           "Build the Meta Agent, a chat-based assistant that builds AI agents end to end (knowledge, channels, APIs, MCP servers, databases) and diagnoses faulty agents, testing fixes before applying them.",
@@ -66,6 +67,7 @@ const experience = [
       },
       {
         title: "Back End Developer — Traktor Nusantara",
+        logo: "assets/logos/traknus.webp",
         period: "Feb 2025 – Aug 2025 · Remote",
         points: [
           "Engineered backend modules for internal enterprise applications with C#, .NET, CQRS and Hexagonal Architecture.",
@@ -75,6 +77,7 @@ const experience = [
       },
       {
         title: "Front End Developer — IFG DPLK",
+        logo: "assets/logos/ifg.webp",
         period: "Nov 2024 – Jan 2025",
         points: [
           "Pioneered frontend modules for IFG internal applications in TypeScript and Next.js.",
@@ -103,7 +106,7 @@ const experience = [
   },
   {
     company: "Crypto Retail Indonesia",
-    logo: "",
+    logo: "assets/logos/cri.webp",
     location: "Jakarta",
     period: "Jun 2025 – Present",
     roles: [
@@ -120,7 +123,7 @@ const experience = [
   },
   {
     company: "Inphosoft",
-    logo: "assets/ic-inphosoft.jpg",
+    logo: "assets/logos/inphosoft.webp",
     location: "Singapore · Hybrid",
     period: "Sep 2023 – Nov 2024",
     roles: [
@@ -140,7 +143,7 @@ const experience = [
   },
   {
     company: "Bina Nusantara IT Division",
-    logo: "assets/ic-itdiv.jpg",
+    logo: "assets/logos/itdiv.webp",
     location: "Jakarta · Hybrid",
     period: "Mar 2020 – Aug 2023",
     roles: [

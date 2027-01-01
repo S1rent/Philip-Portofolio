@@ -46,7 +46,7 @@ if (profile.cv) ["#bar-cv", "#hero-cv"].forEach((s) => { const a = $(s); a.href 
 const real = projects.filter((p) => !p.practice);
 const featured = projects.filter((p) => p.featured);
 const QA = [
-  { q: "What do you do?", a: "I'm a fullstack and generative AI engineer at eComindo in Jakarta. Since September 2025 I've been the main developer of the Meta Agent on Qlar.AI, an assistant that builds and repairs other AI agents through chat.", go: [["Open Qlar AI", () => openProject("qlar")]] },
+  { q: "What do you do?", a: "I'm a fullstack and generative AI engineer at eComindo in Jakarta and one of the key developers at Qlar.AI, where I build the Meta Agent, an assistant that builds and repairs other AI agents through chat. I also run my studio, Dziloconsult, and own a crypto community, Crypto Retail Indonesia.", go: [["Open Qlar AI", () => openProject("qlar")]] },
   { q: "What are you proudest of?", a: "Cutting the Meta Agent's AI cost per conversation by about 90% while keeping its pass rate near 97% on a 105-case test suite. Before that, hardening Singapore's GRL@PA platform until it passed penetration testing.", go: [["Qlar AI", () => openProject("qlar")], ["GRL@PA", () => openProject("grlpa")]] },
   { q: "Where have you worked?", a: "eComindo (on Qlar.AI, Traktor Nusantara and IFG), Inphosoft on Singapore's People's Association platform, and BINUS IT Division, on the learning apps used across the university. I also run Dziloconsult, my freelance studio.", go: [["Read my experience", () => goTo("experience")]] },
   { q: "What do you build with?", a: "TypeScript, React and Next.js on the front end, C# and .NET 8 or NestJS on the back end, Azure, PostgreSQL and Cosmos DB underneath, and Azure OpenAI with MCP for the agent work.", go: [["See all skills", () => goTo("skills")]] },
@@ -181,7 +181,7 @@ $("#skills-list").innerHTML = skills.map((g) => `<dt>${esc(g.group)}</dt><dd>${e
 
 /* ── certificates & achievements ── */
 $("#wins").innerHTML = highlights.map((h) => `<li><b>${esc(h.title)}</b><span>${esc(h.text)}</span>${h.url ? ` <a href="${esc(h.url)}" target="_blank" rel="noopener">Read the paper</a>` : ""}</li>`).join("");
-$("#pro-certs").innerHTML = proCerts.map((c) => `<li><b>${esc(c.title)}</b><span>${esc(plain(c.issuer))}, ${esc(c.date)}${c.note ? `. ${esc(plain(c.note))}` : ""}</span></li>`).join("");
+$("#pro-certs").innerHTML = proCerts.map((c) => `<li><b>${c.url ? `<a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.title)}</a>` : esc(c.title)}</b><span>${esc(plain(c.issuer))}, ${esc(c.date)}${c.note ? `. ${esc(plain(c.note))}` : ""}</span></li>`).join("");
 $("#community").innerHTML = community.map((c) => `<li><b>${esc(c.title.replace(" — ", ", "))}</b><span>${esc(c.org.replace(/ · /g, ", "))}. ${esc(c.text)}</span></li>`).join("");
 $("#cert-count").textContent = `(${certificates.length})`;
 $("#shelf").innerHTML = certificates.map((c, i) => `<button data-cert="${i}"><img src="${esc(c.img)}" alt="${esc(c.title)} certificate" loading="lazy" /><b>${esc(plain(c.title))}</b><span>${esc(plain(c.issuer))}, ${esc(c.date)}</span></button>`).join("");
@@ -208,7 +208,7 @@ document.addEventListener("click", (e) => {
     const x = certificates[+c.dataset.cert];
     $("#cert-img").src = x.img;
     $("#cert-img").alt = x.title;
-    $("#cert-cap").textContent = `${plain(x.title)}, ${plain(x.issuer)}, ${x.date}`;
+    $("#cert-cap").innerHTML = `${esc(plain(x.title))}, ${esc(plain(x.issuer))}, ${esc(x.date)}${x.url ? ` <a href="${esc(x.url)}" target="_blank" rel="noopener">Verify</a>` : ""}`;
     return $("#cert-sheet").showModal();
   }
   if (e.target.closest("[data-close]")) e.target.closest("dialog").close();

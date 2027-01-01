@@ -17,9 +17,9 @@ const profile = {
   rotating: ["AI agents", "web platforms", "mobile apps", "enterprise backends"],
   // first-person intro used by Design 3
   intro:
-    "Six years shipping web, mobile and AI products for enterprise and government clients in Indonesia and Singapore. Right now I'm the main developer of the Meta Agent at Qlar.AI, and I take on freelance builds through my studio, Dziloconsult.",
+    "Six years shipping web, mobile and AI products for enterprise and government clients in Indonesia and Singapore. Right now I'm one of the key developers at Qlar.AI. I also take on freelance builds through my studio, Dziloconsult, and I own a crypto community, Crypto Retail Indonesia.",
   summary:
-    "Fullstack & Generative AI Engineer with 6+ years delivering enterprise web, mobile and AI applications for Indonesian and Singaporean government and enterprise clients. Main developer of the Meta Agent on Qlar.AI, an assistant that builds and repairs AI agents through chat.",
+    "Fullstack & Generative AI Engineer with 6+ years delivering enterprise web, mobile and AI applications for Indonesian and Singaporean government and enterprise clients. One of the key developers at Qlar.AI, where I build the Meta Agent, an assistant that builds and repairs AI agents through chat.",
   socials: [
     { label: "GitHub", url: "https://github.com/S1rent", icon: "github" },
     { label: "LinkedIn", url: "https://www.linkedin.com/in/philip-indra-prayitno-bb7646202", icon: "linkedin" },
@@ -56,11 +56,11 @@ const experience = [
         title: "Full Stack & Product Engineer — Qlar.AI",
         period: "Sep 2025 – Present · Remote",
         points: [
-          "Main developer of the Meta Agent, a chat-based assistant that builds AI agents end to end (knowledge, channels, APIs, MCP servers, databases) and diagnoses faulty agents, testing fixes before applying them.",
+          "Build the Meta Agent, a chat-based assistant that builds AI agents end to end (knowledge, channels, APIs, MCP servers, databases) and diagnoses faulty agents, testing fixes before applying them.",
           "Cut Meta Agent AI cost per conversation by about 90% while keeping a pass rate near 97% on a 105-case test suite.",
           "Strengthened AI security: server-verified confirmations for sensitive actions, encrypted single-use secret cards, pasted-credential filtering, and protection against malicious URLs and untrusted tool output.",
           "Built the email channel end to end, including an open-source Python gateway; led the WhatsApp connector (group chats, voice notes, media, self-hosting); hardened Instagram webhooks and delivery.",
-          "Main developer of Conversational Forms, Dynamic Tables (AI-generated tables, semantic search, backup & restore) and Public Documents (knowledge marketplace with AI reranking).",
+          "Built Conversational Forms, Dynamic Tables (AI-generated tables, semantic search, backup & restore) and Public Documents (knowledge marketplace with AI reranking).",
           "Built an AI onboarding walkthrough covering 80 use cases, plus Playwright, xUnit and Vitest suites and production runbooks with rollback steps.",
         ],
       },
@@ -100,6 +100,23 @@ const experience = [
       },
     ],
     stack: ["Next.js", "React", "React Native", "TypeScript", "Firebase", "SEO"],
+  },
+  {
+    company: "Crypto Retail Indonesia",
+    logo: "",
+    location: "Jakarta",
+    period: "Jun 2025 – Present",
+    roles: [
+      {
+        title: "Owner",
+        period: "Jun 2025 – Present",
+        points: [
+          "Own and run a private, paid crypto community with courses, research reports, trade ideas and live sessions for members.",
+          "Built and operate its platform, cryptoretail.id, end to end: Next.js member area, NestJS API on PostgreSQL, and the market tools members use.",
+        ],
+      },
+    ],
+    stack: ["Next.js", "NestJS", "Prisma", "PostgreSQL", "Redis"],
   },
   {
     company: "Inphosoft",
@@ -155,7 +172,7 @@ const projects = [
     status: "Live",
     icon: "",
     summary:
-      "A platform where users create and customise their own AI agents. I'm the main developer of the Meta Agent, which builds and repairs agents through chat, and of several core plugins.",
+      "A platform where users create and customise their own AI agents. I'm one of its key developers: I build the Meta Agent, which builds and repairs agents through chat, and several core plugins.",
     highlights: [
       "Meta Agent: builds agents end to end (knowledge, channels, APIs, MCP servers, databases) and diagnoses broken ones",
       "~90% lower AI cost per conversation at a ~97% pass rate on a 105-case test suite",
@@ -174,7 +191,7 @@ const projects = [
   {
     id: "cri",
     title: "Crypto Retail Indonesia",
-    org: "Dziloconsult Indonesia · Jun 2025 – Present",
+    org: "My own community · Jun 2025 – Present",
     category: ["web"],
     featured: true,
     status: "Live",
@@ -513,9 +530,9 @@ const education = [
 ];
 
 const proCerts = [
-  { title: "GitHub Copilot Professional (GH-300)", issuer: "Microsoft & GitHub", date: "May 2026", note: "Score 890 · valid to May 2028" },
+  { title: "GitHub Copilot Professional (GH-300)", issuer: "Microsoft & GitHub", date: "May 2026", note: "Score 890 · valid to May 2028", url: "https://learn.microsoft.com/en-us/users/philipindraprayitno-2756/credentials/certification/github-copilot?tab=credentials-tab" },
   { title: "Meta Front-End Developer Professional Certificate", issuer: "Meta", date: "Sep 2025" },
-  { title: "Microsoft Certified: Azure Fundamentals (AZ-900)", issuer: "Microsoft", date: "Jun 2025", note: "Score 810" },
+  { title: "Microsoft Certified: Azure Fundamentals (AZ-900)", issuer: "Microsoft", date: "Jun 2025", note: "Score 810", url: "https://learn.microsoft.com/en-us/users/philipindraprayitno-2756/credentials/certification/azure-fundamentals?tab=credentials-tab" },
   { title: "React Intermediate Developer", issuer: "IDCamp · Indosat Ooredoo Hutchison", date: "Mar 2025" },
 ];
 
@@ -535,6 +552,9 @@ const community = [
 
 // kind: award | teaching | course
 const certificates = [
+  { title: "GitHub Copilot (GH-300)", issuer: "Microsoft · GitHub", date: "May 2026", img: "assets/certs/gh-300.webp", kind: "certification", url: "https://learn.microsoft.com/en-us/users/philipindraprayitno-2756/credentials/certification/github-copilot?tab=credentials-tab" },
+  { title: "Advanced React", issuer: "Meta · Coursera", date: "Sep 2025", img: "assets/certs/meta-advanced-react.webp", kind: "course", url: "https://coursera.org/verify/M83WSOGU06N8" },
+  { title: "Microsoft Certified: Azure Fundamentals (AZ-900)", issuer: "Microsoft", date: "Jun 2025", img: "assets/certs/az-900.webp", kind: "certification", url: "https://learn.microsoft.com/en-us/users/philipindraprayitno-2756/credentials/certification/azure-fundamentals?tab=credentials-tab" },
   { title: "Best Presenter — ICCSAI 2021", issuer: "ICCSAI · IEEE", date: "Oct 2021", img: "assets/certs/bp-12.webp", kind: "award" },
   { title: "Author — ICCSAI 2021", issuer: "ICCSAI · IEEE", date: "Oct 2021", img: "assets/certs/iccsai.webp", kind: "award" },
   { title: "Perfect Score: Mathematics UNBK", issuer: "SMA Santo Yakobus", date: "May 2019", img: "assets/certs/pf-score.webp", kind: "award" },

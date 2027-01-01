@@ -290,3 +290,6 @@ h3 { font-size: 17px; font-weight: 700; font-stretch: 112%; margin: 44px 0 14px;
   .bar, .totop { transition: none; }
   .wall-col, .caret { animation: none; }
 }
+.sheet-img p a { color: var(--blue); font-weight: 600; text-underline-offset: 3px; }
+#pro-certs b a { text-decoration: none; }
+#pro-certs b a:hover { color: var(--blue); text-decoration: underline; text-underline-offset: 3px; }
